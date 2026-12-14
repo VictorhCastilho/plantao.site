@@ -2,20 +2,20 @@
 <html lang="pt-BR" class="nojs"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a2e45">
+<meta name="theme-color" content="#be185d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plantão Adulto">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <title>Plantão Adulto</title>
-<meta name="claude:search" content="Guia de bolso de pronto-socorro adulto com calculadoras de doses por peso, drogas vasoativas, sequência rápida de intubação, IAM e AVC. Traz condutas e prescrições modelo das doenças mais comuns do PS, antibióticos por infecção com ajuste renal e calculadoras de distúrbios hidroeletrolíticos. Visual vinho, abas e cartões, funciona no celular e no computador, como um app de plantão.">
+<meta name="claude:search" content="Guia de bolso de pronto-socorro adulto com calculadoras de doses por peso, drogas vasoativas, sequência rápida de intubação, IAM e AVC. Traz condutas e prescrições modelo das doenças mais comuns do PS, antibióticos por infecção com ajuste renal e calculadoras de distúrbios hidroeletrolíticos. Visual rosa, abas e cartões, funciona no celular e no computador, como um app de plantão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#24141b;--mut:#6e5862;--wine:#7a2e45;--wine-d:#5e2034;--wtx:#7a2e45;--soft:#f8eff2;--soft2:#f1e2e8;--line:#ead8df;--acc:#08756f;--accbg:#e3f5f3;--red:#b42318;--redbg:#fdecea;--amb:#8a5a00;--ambbg:#fdf3dc}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#150a0f;--ink:#f5eaef;--mut:#bba4ae;--wine-d:#2a1119;--wtx:#e28aa5;--soft:#22111a;--soft2:#2e1722;--line:#3d2330;--acc:#45d3c7;--accbg:#0c2a28;--red:#ff8b80;--redbg:#3a1513;--amb:#f3c462;--ambbg:#33270c}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#150a0f;--ink:#f5eaef;--mut:#bba4ae;--wine-d:#2a1119;--wtx:#e28aa5;--soft:#22111a;--soft2:#2e1722;--line:#3d2330;--acc:#45d3c7;--accbg:#0c2a28;--red:#ff8b80;--redbg:#3a1513;--amb:#f3c462;--ambbg:#33270c}
+:root{color-scheme:light;--bg:#fff;--ink:#24141b;--mut:#6e5862;--wine:#be185d;--wine-d:#9d174d;--wtx:#be185d;--soft:#fdf0f6;--soft2:#fbe0ee;--line:#f5cde0;--acc:#08756f;--accbg:#e3f5f3;--red:#b42318;--redbg:#fdecea;--amb:#8a5a00;--ambbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170a11;--ink:#f5eaef;--mut:#bba4ae;--wine-d:#4a0d2a;--wtx:#f472b6;--soft:#26101c;--soft2:#331627;--line:#4a2238;--acc:#45d3c7;--accbg:#0c2a28;--red:#ff8b80;--redbg:#3a1513;--amb:#f3c462;--ambbg:#33270c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170a11;--ink:#f5eaef;--mut:#bba4ae;--wine-d:#4a0d2a;--wtx:#f472b6;--soft:#26101c;--soft2:#331627;--line:#4a2238;--acc:#45d3c7;--accbg:#0c2a28;--red:#ff8b80;--redbg:#3a1513;--amb:#f3c462;--ambbg:#33270c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -63,7 +63,7 @@ nav.tabs svg{width:19px;height:19px;flex:none}
 /* folha do paciente */
 .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .sheet[hidden]{display:none}
-.sheet-bg{position:absolute;inset:0;background:rgba(20,6,12,.55)}
+.sheet-bg{position:absolute;inset:0;background:rgba(40,6,22,.55)}
 .pt{position:relative;background:var(--wine-d);color:#fff;border-radius:22px;padding:20px;width:min(720px,100%);max-height:calc(100% - 20px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .pt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .pt-head h2{font-size:22px;font-weight:800}
@@ -85,7 +85,7 @@ html.nojs .sheet[hidden]{display:block;position:static}html.nojs .sheet-bg{displ
 
 <header class="top" id="topo">
  <div class="wrap">
-  <a class="brand" href="#inicio" aria-label="Início"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 28 28"><rect x="10" y="2" width="8" height="24" rx="2" fill="#7a2e45"></rect><rect x="2" y="10" width="24" height="8" rx="2" fill="#7a2e45"></rect><path d="M5 14h5l2-4 3 8 2-4h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><b>Plantão Adulto</b></a>
+  <a class="brand" href="#inicio" aria-label="Início"><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 28 28"><rect x="10" y="2" width="8" height="24" rx="2" fill="#be185d"></rect><rect x="2" y="10" width="24" height="8" rx="2" fill="#be185d"></rect><path d="M5 14h5l2-4 3 8 2-4h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><b>Plantão Adulto</b></a>
   <nav class="tabs" aria-label="Seções">
    <a href="#inicio" data-t="inicio" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Início</span></a>
    <a href="#calc" data-t="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3"></rect><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"></path></svg><span>Cálculos</span></a>
