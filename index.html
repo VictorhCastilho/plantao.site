@@ -1418,7 +1418,7 @@ CELULITE CERVICAL OU LUDWIG (internação)
  <button class="btn big" data-fgem="">Reescrever com IA</button>
  <p class="tag">Para usar a IA, cole uma chave grátis do Gemini em <a href="#ajustes">Mais → Ajustes</a> (leva 1 minuto).</p></article>
  <article class="card"><div class="rxh"><h3>Texto para o prontuário</h3><div class="acts"><div class="capsw" role="group" aria-label="Letras"><button data-capsw="0" title="Letras normais">Abc</button><button data-capsw="1" title="Tudo em maiúsculas">ABC</button></div><button class="btn" data-copy="ftai">Copiar</button></div></div>
- <pre class="doc" id="ftai">O texto reescrito pela IA aparece aqui.</pre>
+ <textarea class="ta" id="ftai" rows="10" placeholder="O texto reescrito pela IA aparece aqui. Você pode corrigir direto aqui antes de copiar."></textarea>
  <p class="tag" id="ftmsg"></p>
  <details class="ftq"><summary>Correção rápida sem IA</summary><div class="rxh" style="margin-top:8px"><small class="tag">Troca abreviações e termos populares, sem internet</small><button class="btn ghost" data-copy="ftout">Copiar</button></div><pre class="doc" id="ftout">O texto aparece aqui enquanto você escreve.</pre></details></article></div></div></div><div class="view" id="v-pcr"><div id="m-pcr"><article class="card pcr0"><h3>Cronômetro de reanimação</h3><p>Marca o tempo total, avisa a cada 2 minutos para checar o ritmo e trocar quem comprime, lembra a adrenalina a cada 3–5 minutos e monta o registro para o prontuário.</p><button class="btn big" data-pc="start">Iniciar PCR agora</button><p class="tag">A tela fica acesa enquanto o cronômetro roda (se o navegador permitir). O som e a vibração precisam do volume ligado.</p></article><details class="dz pch"><summary><h3>Causas reversíveis — 5H e 5T</h3></summary><div class="dzb"><div><h4>5H</h4><ul class="l"><li>Hipovolemia — volume</li><li>Hipóxia — via aérea e O2</li><li>H+ (acidose) — ventilação; bicarbonato se hipercalemia/tricíclico</li><li>Hipo/hipercalemia — gluconato de cálcio 10% 30 mL se K alto</li><li>Hipotermia — aquecer</li></ul></div><div><h4>5T</h4><ul class="l"><li>Tensão no tórax — punção no 2º EIC ou 4º–5º EIC na axilar média</li><li>Tamponamento — pericardiocentese guiada por USG</li><li>Toxinas — antídoto (aba Toxicologia)</li><li>Trombose pulmonar — considerar trombólise</li><li>Trombose coronária — ICP após RCE</li></ul></div></div></details></div></div><div class="view" id="v-lembretes"><div id="m-lemb"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start"><article class="card"><h3>Novo lembrete</h3><p class="tag">Para Paciente 1. Avisa com som e vibração enquanto o site estiver aberto.</p>
  <label for="lb-t">O que fazer</label><input id="lb-t" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: reavaliar dor">
@@ -1439,7 +1439,7 @@ CELULITE CERVICAL OU LUDWIG (internação)
  <p class="tag" id="gemmsg"></p>
  <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
 <article class="card"><div class="rxh"><h3>Admissão no PS</h3><div class="acts"><button class="btn" data-copy="modtx">Copiar</button><button class="btn ghost" data-modreset="">Restaurar modelo</button></div></div><p class="tag">Preencha aqui mesmo ou copie e cole no sistema do hospital. Peso, idade e data já vêm do paciente selecionado.</p><textarea id="modtx" class="ta" rows="20" spellcheck="true">ADMISSÃO — PRONTO-SOCORRO
-Data/hora: 30/12/2026 20:36
+Data/hora: 30/12/2026 20:45
 Identificação: ___, 50 anos, masculino
 Queixa principal (QP):
 História da doença atual (HDA):
@@ -4180,6 +4180,7 @@ FORMATO DA RESPOSTA:
 - DEIXAR PRONTO PARA COPIAR E COLAR NO PRONTUÁRIO.
 - NÃO APRESENTAR EXPLICAÇÕES DESNECESSÁRIAS.
 - NÃO INVENTAR DADOS CLÍNICOS OU CONDUTAS.
+- REVISAR A ORTOGRAFIA E MANTER UM ESPAÇO ENTRE TODAS AS PALAVRAS (NUNCA JUNTAR PALAVRAS).
 
 TEXTO:
 `;
@@ -4189,6 +4190,7 @@ const GMODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-flash-lite-lat
 function gPrompt(){return FPROMPT.replace('REGRA OBRIGATÓRIA: TODAS AS RESPOSTAS DEVEM SER ESCRITAS INTEGRALMENTE EM LETRAS MAIÚSCULAS (CAPS LOCK).',CFG.caps?'REGRA OBRIGATÓRIA: TODAS AS RESPOSTAS DEVEM SER ESCRITAS INTEGRALMENTE EM LETRAS MAIÚSCULAS (CAPS LOCK).':'ESCREVA COM LETRAS MAIÚSCULAS E MINÚSCULAS NORMAIS (NÃO USE CAPS LOCK NO TEXTO TODO).').replace(/\nTEXTO:\n$/,'')}
 function deident(t){let n=String(P.nm||'').trim();const rx=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(n.length>=3){t=t.replace(new RegExp(rx(n).replace(/\s+/g,'\\s+'),'gi'),'PACIENTE');n.split(/\s+/).filter(w=>w.length>=3).forEach(w=>{t=t.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'PACIENTE')})}
  return t.replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[CPF]').replace(/\b\d{15}\b/g,'[CNS]')}
+function fixJoin(t){return t.replace(/(^|[^A-Za-zÀ-ÿ])(de|da|do|das|dos|em|na|no|nas|nos|com|sem|para|por|pela|pelo|e|ou|que|ao|aos|à|às)([áâãéêíóôõúÁÂÃÉÊÍÓÔÕÚ][A-Za-zÀ-ÿ]{2,})/gi,(m,a,p,w)=>{const j=(p+w).toLowerCase();return ['daí','doído','doída','deão','noé','eólico','eólica','aí'].includes(j)?m:a+p+' '+w})}
 function gThink(m){return /^gemini-2\.5-flash/.test(m)?{thinkingBudget:0}:/^gemini-3/.test(m)?{thinkingLevel:'minimal'}:null}
 async function gOne(m,key,text,onChunk,think){const gc={temperature:0.2};if(think)gc.thinkingConfig=think;
  const body=JSON.stringify({systemInstruction:{parts:[{text:gPrompt()}]},contents:[{role:'user',parts:[{text}]}],generationConfig:gc});
@@ -4202,7 +4204,7 @@ async function gCall(text,onChunk){const key=GKEY();if(!key)throw new Error('sem
  const order=[lsGet('pa_gemm2',''),...GMODELS].filter((m,k,a)=>m&&a.indexOf(m)===k);let last='',lim=0,slow=0;
  for(const m of order){let res=await gOne(m,key,text,onChunk,gThink(m));
   if(res.status===400&&/think/i.test(res.msg||''))res=await gOne(m,key,text,onChunk,null);
-  if(res.ok){lsSet('pa_gemm2',m);return res.ok}
+  if(res.ok){lsSet('pa_gemm2',m);return fixJoin(res.ok)}
   if(res.err==='rede')throw new Error('rede');
   if(res.err==='demora'){slow=1;continue}
   if(res.err==='vazio'){last='vazio';continue}
@@ -4220,16 +4222,16 @@ function renderForm(){const el=$('#m-form');if(!el)return;const hk=!!GKEY();
  <button class="btn big" data-fgem ${FBUSY?'disabled':''}>${FBUSY?'Reescrevendo…':'Reescrever com IA'}</button>
  <p class="tag">${hk?'Usa o Gemini com a chave salva neste aparelho. <b>Não escreva nome, CPF ou dados que identifiquem o paciente</b> (o nome salvo na folha do paciente é trocado por PACIENTE automaticamente).':'Para usar a IA, cole uma chave grátis do Gemini em <a href="#ajustes">Mais → Ajustes</a> (leva 1 minuto).'}</p></article>
  <article class="card"><div class="rxh"><h3>Texto para o prontuário</h3><div class="acts"><div class="capsw" role="group" aria-label="Letras"><button data-capsw="0" title="Letras normais">Abc</button><button data-capsw="1" title="Tudo em maiúsculas">ABC</button></div><button class="btn" data-copy="ftai">Copiar</button></div></div>
- <pre class="doc" id="ftai">${FAI?esc(FAI):'O texto reescrito pela IA aparece aqui.'}</pre>
- <p class="tag" id="ftmsg">${FAI?'Confira antes de colar: a IA pode errar.':''}</p>
+ <textarea class="ta" id="ftai" rows="10" placeholder="O texto reescrito pela IA aparece aqui. Você pode corrigir direto aqui antes de copiar.">${esc(FAI)}</textarea>
+ <p class="tag" id="ftmsg">${FAI?'Confira antes de colar: dá para corrigir direto na caixa.':''}</p>
  <details class="ftq"><summary>Correção rápida sem IA</summary><div class="rxh" style="margin-top:8px"><small class="tag">Troca abreviações e termos populares, sem internet</small><button class="btn ghost" data-copy="ftout">Copiar</button></div><pre class="doc" id="ftout"></pre></details></article></div>`;fOut()}
-function fOut(){const o=$('#ftout');if(!o)return;const t=$('#ftin').value;o.textContent=t.trim()?formalize(t,!!CFG.caps):'O texto aparece aqui enquanto você escreve.';const a=$('#ftai');if(a&&FAI)a.textContent=CFG.caps?FAI.toLocaleUpperCase('pt-BR'):FAI}
-document.addEventListener('input',e=>{if(e.target.id==='ftin'){FT=e.target.value;lsSet('pa_form',FT);fOut()}});
+function fOut(){const o=$('#ftout');if(!o)return;const t=$('#ftin').value;o.textContent=t.trim()?formalize(t,!!CFG.caps):'O texto aparece aqui enquanto você escreve.';const a=$('#ftai');if(a&&FAI&&document.activeElement!==a)a.value=CFG.caps?FAI.toLocaleUpperCase('pt-BR'):FAI}
+document.addEventListener('input',e=>{if(e.target.id==='ftin'){FT=e.target.value;lsSet('pa_form',FT);fOut()}else if(e.target.id==='ftai'){FAI=e.target.value;lsSet('pa_formai',FAI)}});
 document.addEventListener('click',async e=>{const g=e.target.closest('[data-fgem]');if(!g||FBUSY)return;const tx=$('#ftin').value.trim();if(!tx){toast('Escreva o texto primeiro');$('#ftin').focus();return}
  if(!GKEY()){toast(GERR['sem-chave']);go('ajustes');return}
- FBUSY=1;g.disabled=true;const t0=Date.now();const tk=setInterval(()=>{const b=$('[data-fgem]');if(b)b.textContent='Escrevendo… '+Math.round((Date.now()-t0)/1000)+' s'},1000);g.textContent='Escrevendo…';$('#ftmsg').textContent='';const A=$('#ftai');if(A)A.textContent='…';
- try{FAI=await gCall(deident(tx),t=>{const a=$('#ftai');if(a)a.textContent=CFG.caps?t.toLocaleUpperCase('pt-BR'):t});lsSet('pa_formai',FAI);fOut();$('#ftmsg').textContent='Confira antes de colar: a IA pode errar.';$('#ftai').scrollIntoView({behavior:'smooth',block:'center'})}
- catch(er){const a=$('#ftai');if(a)a.textContent=FAI?(CFG.caps?FAI.toLocaleUpperCase('pt-BR'):FAI):'O texto reescrito pela IA aparece aqui.';$('#ftmsg').innerHTML='<b style="color:var(--red)">'+esc(GERR[er.message]||('Não deu certo ('+er.message+'). Tente de novo.'))+'</b>'}
+ FBUSY=1;g.disabled=true;const t0=Date.now();const tk=setInterval(()=>{const b=$('[data-fgem]');if(b)b.textContent='Escrevendo… '+Math.round((Date.now()-t0)/1000)+' s'},1000);g.textContent='Escrevendo…';$('#ftmsg').textContent='';const A=$('#ftai');if(A)A.value='';
+ try{FAI=await gCall(deident(tx),t=>{const a=$('#ftai');if(a)a.value=CFG.caps?t.toLocaleUpperCase('pt-BR'):t});lsSet('pa_formai',FAI);fOut();$('#ftmsg').textContent='Confira antes de colar: dá para corrigir direto na caixa.';$('#ftai').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(er){const a=$('#ftai');if(a)a.value=FAI?(CFG.caps?FAI.toLocaleUpperCase('pt-BR'):FAI):'';$('#ftmsg').innerHTML='<b style="color:var(--red)">'+esc(GERR[er.message]||('Não deu certo ('+er.message+'). Tente de novo.'))+'</b>'}
  clearInterval(tk);FBUSY=0;const gb=$('[data-fgem]');if(gb){gb.disabled=false;gb.textContent='Reescrever com IA'}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-fai],[data-fclear]');if(!t)return;const s=t.dataset;
  if(s.fclear!==undefined){FT='';FAI='';lsSet('pa_form','');lsSet('pa_formai','');renderForm()}
@@ -4293,7 +4295,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-recp]');if
 recButtons();
 
 /* ================= 5. aviso de versão nova ================= */
-const BUILD='1798673757';let VCHK=0;
+const BUILD='1798674295';let VCHK=0;
 async function verCheck(){if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;if(Date.now()-VCHK<10*60000)return;VCHK=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&String(j.v)!==BUILD)verBanner()}catch(e){}}
 function verBanner(){if($('#verbar'))return;const d=document.createElement('button');d.id='verbar';d.type='button';d.innerHTML='<b>Versão nova!</b> Toque para atualizar';d.addEventListener('click',()=>{location.replace(location.pathname+'?v='+Date.now()+location.hash)});document.body.appendChild(d)}
