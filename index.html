@@ -1439,7 +1439,7 @@ CELULITE CERVICAL OU LUDWIG (internação)
  <p class="tag" id="gemmsg"></p>
  <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
 <article class="card"><div class="rxh"><h3>Admissão no PS</h3><div class="acts"><button class="btn" data-copy="modtx">Copiar</button><button class="btn ghost" data-modreset="">Restaurar modelo</button></div></div><p class="tag">Preencha aqui mesmo ou copie e cole no sistema do hospital. Peso, idade e data já vêm do paciente selecionado.</p><textarea id="modtx" class="ta" rows="20" spellcheck="true">ADMISSÃO — PRONTO-SOCORRO
-Data/hora: 30/12/2026 20:24
+Data/hora: 30/12/2026 20:36
 Identificação: ___, 50 anos, masculino
 Queixa principal (QP):
 História da doença atual (HDA):
@@ -4185,23 +4185,35 @@ TEXTO:
 `;
 let FT=lsGet('pa_form',''),FAI=lsGet('pa_formai',''),FBUSY=0;
 function GKEY(){return lsGet('pa_gem','')}
-const GMODELS=['gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite','gemini-2.0-flash'];
+const GMODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-flash-lite-latest','gemini-flash-latest','gemini-2.0-flash'];
 function gPrompt(){return FPROMPT.replace('REGRA OBRIGATÓRIA: TODAS AS RESPOSTAS DEVEM SER ESCRITAS INTEGRALMENTE EM LETRAS MAIÚSCULAS (CAPS LOCK).',CFG.caps?'REGRA OBRIGATÓRIA: TODAS AS RESPOSTAS DEVEM SER ESCRITAS INTEGRALMENTE EM LETRAS MAIÚSCULAS (CAPS LOCK).':'ESCREVA COM LETRAS MAIÚSCULAS E MINÚSCULAS NORMAIS (NÃO USE CAPS LOCK NO TEXTO TODO).').replace(/\nTEXTO:\n$/,'')}
 function deident(t){let n=String(P.nm||'').trim();const rx=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(n.length>=3){t=t.replace(new RegExp(rx(n).replace(/\s+/g,'\\s+'),'gi'),'PACIENTE');n.split(/\s+/).filter(w=>w.length>=3).forEach(w=>{t=t.replace(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'PACIENTE')})}
  return t.replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[CPF]').replace(/\b\d{15}\b/g,'[CNS]')}
-async function gCall(text){const key=GKEY();if(!key)throw new Error('sem-chave');
- const body=JSON.stringify({systemInstruction:{parts:[{text:gPrompt()}]},contents:[{role:'user',parts:[{text}]}],generationConfig:{temperature:0.2}});
- const order=[lsGet('pa_gemm',''),...GMODELS].filter((m,k,a)=>m&&a.indexOf(m)===k);let last='',lim=0;
- for(const m of order){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body})}catch(e){throw new Error('rede')}
-  if(r.ok){const j=await r.json();const out=((j.candidates||[])[0]||{}).content;const tx=out&&out.parts?out.parts.map(p=>p.text||'').join('').trim():'';if(!tx)throw new Error('vazio');lsSet('pa_gemm',m);return tx}
-  let msg='';try{msg=(await r.json()).error.message||''}catch(e){}last=r.status+' '+msg;
-  if(r.status===404||(r.status===400&&/model/i.test(msg)&&!/key/i.test(msg)))continue;
-  if(r.status===400||r.status===401||r.status===403)throw new Error('chave');
-  if(r.status===429){lim=1;continue}
-  if(r.status>=500)continue;
+function gThink(m){return /^gemini-2\.5-flash/.test(m)?{thinkingBudget:0}:/^gemini-3/.test(m)?{thinkingLevel:'minimal'}:null}
+async function gOne(m,key,text,onChunk,think){const gc={temperature:0.2};if(think)gc.thinkingConfig=think;
+ const body=JSON.stringify({systemInstruction:{parts:[{text:gPrompt()}]},contents:[{role:'user',parts:[{text}]}],generationConfig:gc});
+ const ac=new AbortController();let tm=setTimeout(()=>ac.abort(),20000);
+ let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body,signal:ac.signal})}catch(e){clearTimeout(tm);return {err:ac.signal.aborted?'demora':'rede'}}
+ if(!r.ok){clearTimeout(tm);let msg='';try{msg=(await r.json()).error.message||''}catch(e){}return {status:r.status,msg}}
+ let out='',buf='';const feed=chunk=>{buf+=chunk;let k;while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;try{const j=JSON.parse(line.slice(5));const c=((j.candidates||[])[0]||{}).content;if(c&&c.parts){out+=c.parts.map(p=>p.thought?'':(p.text||'')).join('');onChunk&&onChunk(out)}}catch(e){}}};
+ try{if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();clearTimeout(tm);tm=setTimeout(()=>ac.abort(),60000);for(;;){const {done,value}=await rd.read();if(done)break;feed(dec.decode(value,{stream:true}))}feed('\n')}else{feed(await r.text()+'\n')}}catch(e){clearTimeout(tm);if(out.trim())return {ok:out.trim()};return {err:ac.signal.aborted?'demora':'rede'}}
+ clearTimeout(tm);return out.trim()?{ok:out.trim()}:{err:'vazio'}}
+async function gCall(text,onChunk){const key=GKEY();if(!key)throw new Error('sem-chave');
+ const order=[lsGet('pa_gemm2',''),...GMODELS].filter((m,k,a)=>m&&a.indexOf(m)===k);let last='',lim=0,slow=0;
+ for(const m of order){let res=await gOne(m,key,text,onChunk,gThink(m));
+  if(res.status===400&&/think/i.test(res.msg||''))res=await gOne(m,key,text,onChunk,null);
+  if(res.ok){lsSet('pa_gemm2',m);return res.ok}
+  if(res.err==='rede')throw new Error('rede');
+  if(res.err==='demora'){slow=1;continue}
+  if(res.err==='vazio'){last='vazio';continue}
+  const st=res.status,msg=res.msg||'';last=st+' '+msg;
+  if(st===404||(st===400&&/model/i.test(msg)&&!/key/i.test(msg)))continue;
+  if(st===400||st===401||st===403)throw new Error('chave');
+  if(st===429){lim=1;continue}
+  if(st>=500)continue;
   throw new Error(last)}
- throw new Error(lim?'limite':(last||'modelo'))}
-const GERR={'sem-chave':'Falta a chave do Gemini. Cole a chave em Mais → Ajustes (passo a passo lá).','chave':'A chave do Gemini não foi aceita. Confira se colou inteira em Mais → Ajustes.','limite':'O limite grátis do Gemini acabou por agora. Tente de novo mais tarde (a cota diária zera de madrugada).','rede':'Sem conexão com o Gemini. Confira a internet.','vazio':'O Gemini não devolveu texto. Tente de novo.'};
+ throw new Error(lim?'limite':slow?'demora':(last||'modelo'))}
+const GERR={'sem-chave':'Falta a chave do Gemini. Cole a chave em Mais → Ajustes (passo a passo lá).','chave':'A chave do Gemini não foi aceita. Confira se colou inteira em Mais → Ajustes.','limite':'O limite grátis do Gemini acabou por agora. Tente de novo mais tarde (a cota diária zera de madrugada).','rede':'Sem conexão com o Gemini. Confira a internet.','vazio':'O Gemini não devolveu texto. Tente de novo.','demora':'O Gemini demorou demais para responder. Tente de novo em instantes.'};
 function renderForm(){const el=$('#m-form');if(!el)return;const hk=!!GKEY();
  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start">
  <article class="card"><div class="rxh"><h3>Escreva do seu jeito</h3><div class="acts"><button class="btn ghost mic" data-fmic type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Ditar</button><button class="addall" data-fclear>Limpar</button></div></div><textarea class="ta" id="ftin" rows="10" placeholder="Ex.: pct ref dor de barriga faz 2d, vomitou 3x hj, nega febre. beg, lote, aaa. pa 130x80 fc 98 sat 97. abd flacido doloroso em fid, db+. fiz dipirona e ondansetrona, melhorou. alta c/ orientacoes">${esc(FT)}</textarea>
@@ -4215,10 +4227,10 @@ function fOut(){const o=$('#ftout');if(!o)return;const t=$('#ftin').value;o.text
 document.addEventListener('input',e=>{if(e.target.id==='ftin'){FT=e.target.value;lsSet('pa_form',FT);fOut()}});
 document.addEventListener('click',async e=>{const g=e.target.closest('[data-fgem]');if(!g||FBUSY)return;const tx=$('#ftin').value.trim();if(!tx){toast('Escreva o texto primeiro');$('#ftin').focus();return}
  if(!GKEY()){toast(GERR['sem-chave']);go('ajustes');return}
- FBUSY=1;g.disabled=true;g.textContent='Reescrevendo…';$('#ftmsg').textContent='';
- try{FAI=await gCall(deident(tx));lsSet('pa_formai',FAI);fOut();$('#ftmsg').textContent='Confira antes de colar: a IA pode errar.';$('#ftai').scrollIntoView({behavior:'smooth',block:'center'})}
- catch(er){$('#ftmsg').innerHTML='<b style="color:var(--red)">'+esc(GERR[er.message]||('Não deu certo ('+er.message+'). Tente de novo.'))+'</b>'}
- FBUSY=0;g.disabled=false;g.textContent='Reescrever com IA'});
+ FBUSY=1;g.disabled=true;const t0=Date.now();const tk=setInterval(()=>{const b=$('[data-fgem]');if(b)b.textContent='Escrevendo… '+Math.round((Date.now()-t0)/1000)+' s'},1000);g.textContent='Escrevendo…';$('#ftmsg').textContent='';const A=$('#ftai');if(A)A.textContent='…';
+ try{FAI=await gCall(deident(tx),t=>{const a=$('#ftai');if(a)a.textContent=CFG.caps?t.toLocaleUpperCase('pt-BR'):t});lsSet('pa_formai',FAI);fOut();$('#ftmsg').textContent='Confira antes de colar: a IA pode errar.';$('#ftai').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(er){const a=$('#ftai');if(a)a.textContent=FAI?(CFG.caps?FAI.toLocaleUpperCase('pt-BR'):FAI):'O texto reescrito pela IA aparece aqui.';$('#ftmsg').innerHTML='<b style="color:var(--red)">'+esc(GERR[er.message]||('Não deu certo ('+er.message+'). Tente de novo.'))+'</b>'}
+ clearInterval(tk);FBUSY=0;const gb=$('[data-fgem]');if(gb){gb.disabled=false;gb.textContent='Reescrever com IA'}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-fai],[data-fclear]');if(!t)return;const s=t.dataset;
  if(s.fclear!==undefined){FT='';FAI='';lsSet('pa_form','');lsSet('pa_formai','');renderForm()}
  else if(s.fai){const tx=$('#ftin').value.trim();if(!tx){toast('Escreva o texto primeiro');return}const q=encodeURIComponent(FPROMPT+deident(tx));window.open(s.fai==='claude'?'https://claude.ai/new?q='+q:'https://chatgpt.com/?q='+q,'_blank','noopener')}});
@@ -4281,7 +4293,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-recp]');if
 recButtons();
 
 /* ================= 5. aviso de versão nova ================= */
-const BUILD='1798672964';let VCHK=0;
+const BUILD='1798673757';let VCHK=0;
 async function verCheck(){if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;if(Date.now()-VCHK<10*60000)return;VCHK=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&String(j.v)!==BUILD)verBanner()}catch(e){}}
 function verBanner(){if($('#verbar'))return;const d=document.createElement('button');d.id='verbar';d.type='button';d.innerHTML='<b>Versão nova!</b> Toque para atualizar';d.addEventListener('click',()=>{location.replace(location.pathname+'?v='+Date.now()+location.hash)});document.body.appendChild(d)}
