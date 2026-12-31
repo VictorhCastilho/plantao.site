@@ -288,6 +288,14 @@ footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mut);font
 </style>
 <main class="wrap" id="main">
 <style>
+#netbar{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top));z-index:31;background:#3f3f46;color:#fff;font-size:14px;line-height:1.4;padding:9px 14px;text-align:left}
+#netbar[hidden]{display:none}
+#netbar b{font-weight:800}
+html.offline main{padding-top:calc(var(--netb,60px) + 14px)}
+@media(max-width:760px){#netbar{top:calc(56px + env(safe-area-inset-top));font-size:13.5px}}
+html.offline #pcrbar{display:none}
+</style>
+<style>
 .mic{display:inline-flex;align-items:center;gap:6px}
 .mic svg{width:18px;height:18px}
 .mic.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
@@ -1437,9 +1445,9 @@ CELULITE CERVICAL OU LUDWIG (internação)
  <label for="gemk">Chave do Gemini</label><input id="gemk" type="password" autocomplete="off" spellcheck="false" placeholder="Cole a chave aqui">
  <div class="acts" style="margin-top:10px"><button class="btn" data-gemsave="">Salvar</button><button class="btn ghost" data-gemtest="">Testar</button></div>
  <p class="tag" id="gemmsg"></p>
- <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
+ <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Sem internet</h3><p><b>Continua funcionando</b> (com o site já aberto): doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">O site precisa de internet para <b>abrir</b>. Se a rede do hospital for ruim, abra o site antes e não feche a aba. Quando a internet cai, aparece um aviso no topo.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
 <article class="card"><div class="rxh"><h3>Admissão no PS</h3><div class="acts"><button class="btn" data-copy="modtx">Copiar</button><button class="btn ghost" data-modreset="">Restaurar modelo</button></div></div><p class="tag">Preencha aqui mesmo ou copie e cole no sistema do hospital. Peso, idade e data já vêm do paciente selecionado.</p><textarea id="modtx" class="ta" rows="20" spellcheck="true">ADMISSÃO — PRONTO-SOCORRO
-Data/hora: 30/12/2026 20:45
+Data/hora: 30/12/2026 21:05
 Identificação: ___, 50 anos, masculino
 Queixa principal (QP):
 História da doença atual (HDA):
@@ -4061,7 +4069,7 @@ function renderAjustes(){const el=$('#m-ajustes');if(!el)return;
  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start"><article class="card"><h3>Aparência</h3><label>Tema</label><div class="sw">${[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([k,l])=>`<button data-cth="${k}" class="${CFG.th===k?'on':''}">${l}</button>`).join('')}</div><p class="tag">Automático segue o tema do celular ou do computador.</p>
  <label>Tamanho do texto</label><div class="sw">${[['1','Normal'],['1.1','Grande'],['1.2','Maior']].map(([k,l])=>`<button data-cfs="${k}" class="${CFG.fs===k?'on':''}">${l}</button>`).join('')}</div>
  <label>Textos para o prontuário</label><div class="sw"><button data-ccaps="0" class="${CFG.caps?'':'on'}">Normal</button><button data-ccaps="1" class="${CFG.caps?'on':''}">MAIÚSCULAS</button></div><p class="tag">Em MAIÚSCULAS, prescrições, receitas, modelos, atestados e orientações aparecem e são copiados todos em letra maiúscula.</p></article>
- ${typeof gemCard==='function'?gemCard():''}<article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe>${WIPE?'Toque de novo para apagar tudo':'Apagar todos os dados'}</button></article></div>`}
+ ${typeof gemCard==='function'?gemCard():''}<article class="card"><h3>Sem internet</h3><p><b>Continua funcionando</b> (com o site já aberto): doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">O site precisa de internet para <b>abrir</b>. Se a rede do hospital for ruim, abra o site antes e não feche a aba. Quando a internet cai, aparece um aviso no topo.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe>${WIPE?'Toque de novo para apagar tudo':'Apagar todos os dados'}</button></article></div>`}
 let WIPE=0;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-cth],[data-cfs],[data-ccaps],[data-wipe]');if(!t)return;const s=t.dataset;
  if(s.cth){CFG.th=s.cth;lsSet('pa_cfg',CFG);cfgApply();renderAjustes()}
@@ -4295,11 +4303,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-recp]');if
 recButtons();
 
 /* ================= 5. aviso de versão nova ================= */
-const BUILD='1798674295';let VCHK=0;
+const BUILD='1798675476';let VCHK=0;
 async function verCheck(){if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;if(Date.now()-VCHK<10*60000)return;VCHK=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&String(j.v)!==BUILD)verBanner()}catch(e){}}
 function verBanner(){if($('#verbar'))return;const d=document.createElement('button');d.id='verbar';d.type='button';d.innerHTML='<b>Versão nova!</b> Toque para atualizar';d.addEventListener('click',()=>{location.replace(location.pathname+'?v='+Date.now()+location.hash)});document.body.appendChild(d)}
 setTimeout(verCheck,2500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});
+
+/* ================= aviso de sem internet ================= */
+function netBar(){let b=$('#netbar');const off=navigator.onLine===false;
+ if(off&&!b){b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');
+  b.innerHTML='<b>Sem internet.</b> Tudo continua funcionando, menos a IA do texto e o ditado. <b>Não feche o site</b> até a internet voltar (sem internet ele não abre).';
+  document.body.appendChild(b)}
+ if(b)b.hidden=!off;document.documentElement.classList.toggle('offline',off);if(off&&b)document.documentElement.style.setProperty('--netb',b.offsetHeight+'px');
+ const g=$('[data-fgem]');if(g&&!FBUSY){g.disabled=off;g.textContent=off?'Sem internet: IA indisponível':'Reescrever com IA'}
+ const m=$('[data-fmic]');if(m)m.disabled=off}
+window.addEventListener('offline',()=>{netBar();if(RECON)micStop()});
+window.addEventListener('online',()=>{netBar();toast('Internet de volta')});
+window.addEventListener('hashchange',()=>setTimeout(netBar,120));
+netBar();
 }</script><a id="pcrbar" href="#pcr" hidden=""><i></i><span></span></a>
 </body></html>
