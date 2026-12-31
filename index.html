@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#be185d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plantão">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plantão Adulto">
@@ -1445,9 +1451,9 @@ CELULITE CERVICAL OU LUDWIG (internação)
  <label for="gemk">Chave do Gemini</label><input id="gemk" type="password" autocomplete="off" spellcheck="false" placeholder="Cole a chave aqui">
  <div class="acts" style="margin-top:10px"><button class="btn" data-gemsave="">Salvar</button><button class="btn ghost" data-gemtest="">Testar</button></div>
  <p class="tag" id="gemmsg"></p>
- <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Sem internet</h3><p><b>Continua funcionando</b> (com o site já aberto): doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">O site precisa de internet para <b>abrir</b>. Se a rede do hospital for ruim, abra o site antes e não feche a aba. Quando a internet cai, aparece um aviso no topo.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
+ <p class="tag"><b>Privacidade:</b> no plano grátis, o Google pode usar os textos enviados para melhorar os produtos dele, e pessoas podem revisá-los. Escreva sem nome, CPF ou outros dados que identifiquem o paciente.</p></article><article class="card"><h3>Sem internet</h3><p><b>Funciona:</b> doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">O site fica pronto para abrir sem internet depois de ser aberto uma vez com internet (no endereço do GitHub). Com internet, ele sempre carrega a versão mais nova.</p></article><article class="card"><h3>Ícone na tela inicial</h3><p>Abre como um aplicativo, em tela cheia, e funciona sem internet.</p><ol class="steps"><li><b>iPhone (Safari):</b> toque em Compartilhar (quadrado com seta) → <b>Adicionar à Tela de Início</b>.</li><li><b>Android (Chrome):</b> menu ⋮ → <b>Instalar app</b> ou Adicionar à tela inicial.</li><li><b>Computador (Chrome ou Edge):</b> ícone de instalar na barra de endereço.</li></ol></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe="">Apagar todos os dados</button></article></div></div></div><div class="view" id="v-modelos"><div id="m-modelos"><div class="sw two-rows"><button class="on" data-mod="adm">Admissão no PS</button><button class="" data-mod="evo">Evolução (SOAP)</button><button class="" data-mod="alta">Sumário de alta</button><button class="" data-mod="proc">Procedimento</button></div>
 <article class="card"><div class="rxh"><h3>Admissão no PS</h3><div class="acts"><button class="btn" data-copy="modtx">Copiar</button><button class="btn ghost" data-modreset="">Restaurar modelo</button></div></div><p class="tag">Preencha aqui mesmo ou copie e cole no sistema do hospital. Peso, idade e data já vêm do paciente selecionado.</p><textarea id="modtx" class="ta" rows="20" spellcheck="true">ADMISSÃO — PRONTO-SOCORRO
-Data/hora: 30/12/2026 21:05
+Data/hora: 30/12/2026 21:09
 Identificação: ___, 50 anos, masculino
 Queixa principal (QP):
 História da doença atual (HDA):
@@ -4069,7 +4075,7 @@ function renderAjustes(){const el=$('#m-ajustes');if(!el)return;
  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start"><article class="card"><h3>Aparência</h3><label>Tema</label><div class="sw">${[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([k,l])=>`<button data-cth="${k}" class="${CFG.th===k?'on':''}">${l}</button>`).join('')}</div><p class="tag">Automático segue o tema do celular ou do computador.</p>
  <label>Tamanho do texto</label><div class="sw">${[['1','Normal'],['1.1','Grande'],['1.2','Maior']].map(([k,l])=>`<button data-cfs="${k}" class="${CFG.fs===k?'on':''}">${l}</button>`).join('')}</div>
  <label>Textos para o prontuário</label><div class="sw"><button data-ccaps="0" class="${CFG.caps?'':'on'}">Normal</button><button data-ccaps="1" class="${CFG.caps?'on':''}">MAIÚSCULAS</button></div><p class="tag">Em MAIÚSCULAS, prescrições, receitas, modelos, atestados e orientações aparecem e são copiados todos em letra maiúscula.</p></article>
- ${typeof gemCard==='function'?gemCard():''}<article class="card"><h3>Sem internet</h3><p><b>Continua funcionando</b> (com o site já aberto): doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">O site precisa de internet para <b>abrir</b>. Se a rede do hospital for ruim, abra o site antes e não feche a aba. Quando a internet cai, aparece um aviso no topo.</p></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe>${WIPE?'Toque de novo para apagar tudo':'Apagar todos os dados'}</button></article></div>`}
+ ${typeof gemCard==='function'?gemCard():''}<article class="card"><h3>Sem internet</h3><p><b>Funciona:</b> doses e diluições, vasoativas, intubação, condutas e receitas, antibióticos, eletrólitos, escores, calculadoras, pacientes, prescrição, cronômetro de PCR, lembretes, modelos, atestado e impressão.</p><p><b>Não funciona:</b> reescrever com IA (Gemini), ditar e o aviso de versão nova.</p><p class="tag">${navigator.serviceWorker&&navigator.serviceWorker.controller?'<b style="color:var(--acc)">Este aparelho já está pronto:</b> o site abre mesmo sem internet.':'O site fica pronto para abrir sem internet depois de ser aberto uma vez com internet (no endereço do GitHub).'} Com internet, ele sempre carrega a versão mais nova.</p></article><article class="card"><h3>Ícone na tela inicial</h3><p>Abre como um aplicativo, em tela cheia, e funciona sem internet.</p><ol class="steps"><li><b>iPhone (Safari):</b> toque em Compartilhar (quadrado com seta) → <b>Adicionar à Tela de Início</b>.</li><li><b>Android (Chrome):</b> menu ⋮ → <b>Instalar app</b> ou Adicionar à tela inicial.</li><li><b>Computador (Chrome ou Edge):</b> ícone de instalar na barra de endereço.</li></ol></article><article class="card"><h3>Dados deste aparelho</h3><p>Pacientes, favoritos, lembretes, registro de PCR e dados do médico ficam salvos só neste navegador. Nada é enviado para a internet.</p><button class="btn ghost" data-wipe>${WIPE?'Toque de novo para apagar tudo':'Apagar todos os dados'}</button></article></div>`}
 let WIPE=0;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-cth],[data-cfs],[data-ccaps],[data-wipe]');if(!t)return;const s=t.dataset;
  if(s.cth){CFG.th=s.cth;lsSet('pa_cfg',CFG);cfgApply();renderAjustes()}
@@ -4303,17 +4309,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-recp]');if
 recButtons();
 
 /* ================= 5. aviso de versão nova ================= */
-const BUILD='1798675476';let VCHK=0;
+const BUILD='1798675772';let VCHK=0;
 async function verCheck(){if(!/^https?:/.test(location.protocol)||!/github\.io$/.test(location.hostname))return;if(Date.now()-VCHK<10*60000)return;VCHK=Date.now();
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.v&&String(j.v)!==BUILD)verBanner()}catch(e){}}
 function verBanner(){if($('#verbar'))return;const d=document.createElement('button');d.id='verbar';d.type='button';d.innerHTML='<b>Versão nova!</b> Toque para atualizar';d.addEventListener('click',()=>{location.replace(location.pathname+'?v='+Date.now()+location.hash)});document.body.appendChild(d)}
 setTimeout(verCheck,2500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});
 
+/* ================= funcionar sem internet ================= */
+const SWOK=()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 /* ================= aviso de sem internet ================= */
 function netBar(){let b=$('#netbar');const off=navigator.onLine===false;
  if(off&&!b){b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');
-  b.innerHTML='<b>Sem internet.</b> Tudo continua funcionando, menos a IA do texto e o ditado. <b>Não feche o site</b> até a internet voltar (sem internet ele não abre).';
+  b.innerHTML=SWOK()?'<b>Sem internet.</b> Tudo continua funcionando, menos a IA do texto e o ditado.':'<b>Sem internet.</b> Tudo continua funcionando, menos a IA do texto e o ditado. <b>Não feche o site</b> até a internet voltar.';
   document.body.appendChild(b)}
  if(b)b.hidden=!off;document.documentElement.classList.toggle('offline',off);if(off&&b)document.documentElement.style.setProperty('--netb',b.offsetHeight+'px');
  const g=$('[data-fgem]');if(g&&!FBUSY){g.disabled=off;g.textContent=off?'Sem internet: IA indisponível':'Reescrever com IA'}
